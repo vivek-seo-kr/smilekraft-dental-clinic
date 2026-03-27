@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smilekraft Dental Clinic | Dharamshala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(90deg);
+        }
+        .mobile-menu {
+            display: none;
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-5">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">S</div>
+                <span class="font-bold text-xl tracking-tight text-slate-900">Smilekraft</span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Home</a>
+                <a href="#services" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Services</a>
+                <a href="#about" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">About</a>
+                <a href="#testimonials" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Testimonials</a>
+                <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">FAQ</a>
+                <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Contact</a>
+                <a href="tel:09736831214" class="bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-teal-700 transition-all shadow-md hover:shadow-lg">Book Appointment</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-slate-900" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon" size="28"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-nav" class="mobile-menu absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 flex flex-col gap-4 md:hidden">
+            <a href="#home" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-800 border-b border-slate-100 pb-2">Home</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-800 border-b border-slate-100 pb-2">Services</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-800 border-b border-slate-100 pb-2">About</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-800 border-b border-slate-100 pb-2">Testimonials</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-800 border-b border-slate-100 pb-2">FAQ</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-800 border-b border-slate-100 pb-2">Contact</a>
+            <a href="tel:09736831214" class="bg-teal-600 text-white px-5 py-3 rounded-xl text-center font-semibold">Call Now: 097368 31214</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#f8fafc]">
+            <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-teal-100/50 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-blue-100/50 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-wider mb-6">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <span>Top Rated Dental Clinic in Dharamshala</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-[1.1] mb-6">
+                        Gentle Care for <span class="text-teal-600">Every Smile.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                        Specialized pediatric and adult dentistry in the heart of Dharamshala. 
+                        Dr. Heena Soni provides compassionate, professional care with a focus on 
+                        preventive health and comfort.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:09736831214" class="flex items-center justify-center gap-2 bg-teal-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-teal-700 transition-all shadow-xl shadow-teal-600/20">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            Book Appointment
+                        </a>
+                        <a href="#services" class="flex items-center justify-center gap-2 bg-white text-slate-800 border border-slate-200 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-all">
+                            Our Services
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center gap-6">
+                        <div class="flex -space-x-3">
+                            <div class="w-12 h-12 rounded-full border-4 border-white overflow-hidden bg-slate-200">
+                                <img src="https://picsum.photos/seed/patient1/100/100" alt="Patient" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-12 h-12 rounded-full border-4 border-white overflow-hidden bg-slate-200">
+                                <img src="https://picsum.photos/seed/patient2/100/100" alt="Patient" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-12 h-12 rounded-full border-4 border-white overflow-hidden bg-slate-200">
+                                <img src="https://picsum.photos/seed/patient3/100/100" alt="Patient" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-12 h-12 rounded-full border-4 border-white overflow-hidden bg-slate-200">
+                                <img src="https://picsum.photos/seed/patient4/100/100" alt="Patient" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-600">4.8/5 from 45+ Google Reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoe_7C8a_9e4bIIkycerVw9OEQBsqYIyGbgf4fXQwC44TNA9klMzyRkBHZf6uKIbkMf0ouQm4Ov9jU0X7Vd0VoB2zhL-Xf7bwQKAE0Tj-mYpv557c35a9Bs5TbWqhlzXt1wUL2J=s1360-w1360-h1020-rw" alt="Smilekraft Dental Clinic" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-teal-900/40 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Floating Cards -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 hidden lg:block border border-slate-100 animate-bounce-slow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="baby" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-teal-600 uppercase tracking-wider">Specialization</p>
+                                <p class="font-bold text-slate-900">Pediatric Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -top-6 -right-6 bg-white p-6 rounded-2xl shadow-xl z-20 hidden lg:block border border-slate-100 animate-bounce-slow-reverse">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="smile" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-blue-600 uppercase tracking-wider">Experience</p>
+                                <p class="font-bold text-slate-900">Gentle & Caring</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-bold text-teal-600 uppercase tracking-[0.2em] mb-4">What We Offer</h2>
+                    <p class="text-4xl font-bold text-slate-900 mb-6">Comprehensive Dental Care for the Whole Family</p>
+                    <div class="w-20 h-1.5 bg-teal-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all group">
+                        <div class="w-16 h-16 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="baby" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">Pediatric Dentistry</h3>
+                        <p class="text-slate-600 leading-relaxed">Specialized care for children, including laughing gas (nitrous oxide) to reduce fear and ensure a comfortable experience.</p>
+                    </div>
+                    <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all group">
+                        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="smile" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">Adult Dental Care</h3>
+                        <p class="text-slate-600 leading-relaxed">Comprehensive treatments for adults, from routine checkups to advanced restorative procedures.</p>
+                    </div>
+                    <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all group">
+                        <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">Preventive Care</h3>
+                        <p class="text-slate-600 leading-relaxed">Thorough explanations and tips on how to maintain oral hygiene for both children and adults.</p>
+                    </div>
+                    <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all group">
+                        <div class="w-16 h-16 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="heart" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">Compassionate Approach</h3>
+                        <p class="text-slate-600 leading-relaxed">A sensitive approach that builds trust, especially for those who have previously been afraid of dentists.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden border-[12px] border-white shadow-2xl relative z-10">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoEyZtv-WuxTN6hhlXq32EOP53seLiCLQ-LZWQ4cOKbND3dh3yas_tJ30qOBVZeq9tx9xu_PCXPLNX6X46F1CNlvKHXf1hUgAd1r8AX8ibJcQKN_XIf3FTREAXVjbQdJtgjw7xsvA=s1360-w1360-h1020-rw" alt="Dr. Heena Soni" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-teal-600 text-white p-6 rounded-3xl shadow-xl z-20">
+                        <p class="text-2xl font-bold">Dr. Heena Soni</p>
+                        <p class="text-teal-100 font-medium text-sm">Lead Dentist & Pediatric Specialist</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-sm font-bold text-teal-600 uppercase tracking-[0.2em] mb-4">Meet Our Doctor</h2>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-8 leading-tight">Expertise Meets Compassion</h3>
+                    <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                        <p>Dr. Heena Soni is a remarkable professional known for her sensitive approach to children. While her specialty is pediatric dentistry, she provides excellent treatment for adults as well.</p>
+                        <p>She is highly experienced in handling children's dental needs, explaining everything thoroughly and providing preventive care tips that help families maintain healthy smiles for a lifetime.</p>
+                        <p>At Smilekraft, we believe in recommending only the best and necessary treatments, ensuring our patients feel confident and well cared for in every visit.</p>
+                    </div>
+                    
+                    <div class="mt-10 grid grid-cols-2 gap-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            </div>
+                            <span class="font-bold text-slate-800">Highly Experienced</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            </div>
+                            <span class="font-bold text-slate-800">Child Specialist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-bold text-teal-600 uppercase tracking-[0.2em] mb-4">Patient Stories</h2>
+                    <p class="text-4xl font-bold text-slate-900 mb-6">What Our Patients Say</p>
+                    <div class="w-20 h-1.5 bg-teal-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-8 rounded-[2rem] relative">
+                        <div class="flex text-amber-400 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 italic mb-8 leading-relaxed">"I recently visited a child specialist dentist with my kids and husband, and we were extremely satisfied. Dr. Heena Soni was not only caring and gentle with the children, but also highly experienced. She explained everything thoroughly, including preventive care tips."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-lg">S</div>
+                            <div>
+                                <p class="font-bold text-slate-900">Sonam Wangmo</p>
+                                <p class="text-xs text-slate-500">4 months ago</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-[2rem] relative">
+                        <div class="flex text-amber-400 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 italic mb-8 leading-relaxed">"I went with my daughter of 6 years old for treating her cavities. Other dentist recommended us Dr. Heena for children because she uses gas laughing and my daughter was very confident with her. She is very professional and always recommends the best treatment."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-lg">A</div>
+                            <div>
+                                <p class="font-bold text-slate-900">Arantza</p>
+                                <p class="text-xs text-slate-500">7 months ago</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-[2rem] relative">
+                        <div class="flex text-amber-400 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 italic mb-8 leading-relaxed">"Dr. Hena is a very caring person and a remarkable professional. I can sincerely say that the best impressions I have had were from this clinic. Most importantly, Dr. Hena has a sensitive approach to children and they trust her."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-lg">P</div>
+                            <div>
+                                <p class="font-bold text-slate-900">Peter Sobolev</p>
+                                <p class="text-xs text-slate-500">a year ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <a href="https://share.google/EVQNvjkYGlHU5l9WF" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-teal-600 font-bold hover:underline">
+                        Read all 45+ reviews on Google
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold text-teal-600 uppercase tracking-[0.2em] mb-4">Common Questions</h2>
+                    <p class="text-4xl font-bold text-slate-900 mb-6">Frequently Asked Questions</p>
+                    <div class="w-20 h-1.5 bg-teal-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                        <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-bold text-slate-900 text-lg">What age should a child first visit the dentist?</span>
+                            <i data-lucide="chevron-right" class="faq-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content px-8 text-slate-600 leading-relaxed border-t border-slate-50">
+                            The American Academy of Pediatric Dentistry recommends that a child's first visit should be by their first birthday or within six months of their first tooth appearing.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                        <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-bold text-slate-900 text-lg">What is 'laughing gas' and is it safe for my child?</span>
+                            <i data-lucide="chevron-right" class="faq-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content px-8 text-slate-600 leading-relaxed border-t border-slate-50">
+                            Nitrous oxide, often called laughing gas, is a safe and effective sedative agent used to help patients relax during dental procedures. It is very safe for children and wears off quickly after the treatment.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                        <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-bold text-slate-900 text-lg">Do you provide dental treatments for adults as well?</span>
+                            <i data-lucide="chevron-right" class="faq-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content px-8 text-slate-600 leading-relaxed border-t border-slate-50">
+                            Yes, absolutely! While Dr. Heena Soni is a pediatric specialist, she and the team provide comprehensive dental care for adults, including routine checkups, cleanings, and restorative work.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                        <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-bold text-slate-900 text-lg">How can I prevent cavities in my children?</span>
+                            <i data-lucide="chevron-right" class="faq-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content px-8 text-slate-600 leading-relaxed border-t border-slate-50">
+                            Regular brushing twice a day, flossing, limiting sugary snacks, and regular dental checkups are key. We also provide specific preventive care tips during your visit.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                        <button class="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-bold text-slate-900 text-lg">What should I do in case of a dental emergency?</span>
+                            <i data-lucide="chevron-right" class="faq-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content px-8 text-slate-600 leading-relaxed border-t border-slate-50">
+                            Please call us immediately at 097368 31214. We prioritize dental emergencies and will do our best to see you as soon as possible.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-sm font-bold text-teal-400 uppercase tracking-[0.2em] mb-4">Get In Touch</h2>
+                        <h3 class="text-4xl font-bold mb-10">Visit Our Clinic</h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="text-teal-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-teal-400 font-bold uppercase text-xs tracking-wider mb-1">Address</p>
+                                    <p class="text-lg text-slate-300">308B, Ram Nagar, Dharamshala,<br>Himachal Pradesh 176215</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="text-teal-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-teal-400 font-bold uppercase text-xs tracking-wider mb-1">Phone</p>
+                                    <a href="tel:09736831214" class="text-2xl font-bold hover:text-teal-400 transition-colors">097368 31214</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="text-teal-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-teal-400 font-bold uppercase text-xs tracking-wider mb-1">Hours</p>
+                                    <p class="text-lg text-slate-300">Open Daily: 10:00 AM - 6:00 PM</p>
+                                    <p class="text-sm text-slate-500 mt-1">Closed on Sundays (Check for emergency)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 flex gap-4">
+                            <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-teal-600 transition-all">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-teal-600 transition-all">
+                                <i data-lucide="facebook" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <h4 class="text-2xl font-bold mb-6">Find Us on Map</h4>
+                        <div class="aspect-video bg-slate-800 rounded-3xl overflow-hidden relative">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                <i data-lucide="map-pin" class="w-12 h-12 text-teal-400 mb-4"></i>
+                                <p class="font-bold text-lg mb-4">Smilekraft Dental Clinic, Dharamshala</p>
+                                <a href="https://www.google.com/maps/dir//Smilekraft+Dental+Clinic,+308B,+Ram+Nagar,+Dharamshala,+Himachal+Pradesh+176215" target="_blank" rel="noopener noreferrer" class="bg-teal-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-teal-700 transition-all">
+                                    Get Directions
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 bg-slate-950 text-slate-500 text-center border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <div class="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">S</div>
+                <span class="font-bold text-lg tracking-tight text-white">Smilekraft Dental Clinic</span>
+            </div>
+            <p class="text-sm mb-4">© <span id="year"></span> Smilekraft Dental Clinic. All rights reserved.</p>
+            <p class="text-xs">Designed for excellence in Dharamshala, Himachal Pradesh.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                nav.classList.remove('bg-transparent', 'py-5');
+            } else {
+                nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                nav.classList.add('bg-transparent', 'py-5');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-nav');
+            menu.classList.toggle('active');
+        }
+
+        // FAQ toggle
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
